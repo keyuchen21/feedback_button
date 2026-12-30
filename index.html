@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback button</title>
+<style>
+ body {background:#fbfbfb;margin:0;display:grid;min-height:100dvh;place-content:center;justify-items:center;font:14px system-ui;color:#5d5d5d}
+ output {position:fixed;top:calc(50% + 128px);text-align:center}
+</style>
+<script src="./feedback-button.js" defer></script>
+<feedback-button></feedback-button>
+<output aria-live="polite"></output>
+<script>
+ document.addEventListener('feedback', e => {
+   document.querySelector('output').textContent = 'Thanks for your feedback!';
+   console.log('Local feedback', JSON.stringify(e.detail));
+ });
+</script>
+</html>
