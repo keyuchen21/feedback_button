@@ -1,10 +1,14 @@
-# Feedback button
+# Feedback Button
 
-双击打开 `index.html` 即可试用。预览仅在当前页面显示感谢提示，控制台会输出测试数据。组件本身不存储数据，也不发起网络请求。
+A standalone web component for collecting positive and negative feedback. Users can choose **Good response** or **Bad response**, select one or more reasons, and add a comment. Both the reasons and the comment are optional.
 
-## 在其他项目中使用
+## Try the demo
 
-复制 `feedback-button.js`，在页面中加载一次。支持在同一页放置多个实例。使用原生 Web Components、Popover 和 dialog，面向支持这些功能的现代浏览器。
+Open [index.html](index.html) in a modern browser. No installation or build step is required. After you submit feedback, the demo displays a thank-you message and logs the event data to the browser console.
+
+## Add it to your project
+
+Copy [feedback-button.js](feedback-button.js) into your project and load it once per page. You can use multiple buttons on the same page. Give each one a message ID to identify which response the user rated.
 
 ```html
 <script defer src="./feedback-button.js"></script>
@@ -14,13 +18,26 @@
   document.addEventListener('feedback', event => {
     const { rating, reasons, details } = event.detail;
     const messageId = event.target.dataset.messageId;
-    // 在这里调用项目自己的反馈接口。
+    // Replace this example with a call to your feedback API.
+    console.log({ messageId, rating, reasons, details });
   });
 </script>
 ```
 
-选择 Good response 或 Bad response 都会打开弹窗，分别显示好评或差评理由。可以多选理由、填写文字，也可直接提交。点击 Submit feedback 后触发一次 feedback 事件，rating 为 good 或 bad，reasons 为所选英文标签数组，details 为输入原文。关闭弹窗不会发送事件。事件可冒泡。
+## Feedback event
 
-组件不会自动附带聊天记录。
+Clicking **Submit feedback** dispatches one bubbling `feedback` event. Closing the dialog without submitting it dispatches none.
 
-按钮和菜单的三个 SVG 轮廓取自用户指定的 ChatGPT 网页。字体使用系统字体。界面以 macOS Chrome 浅色外观为基准。弹窗按截图复现，好评、选中和提交后的行为是本地实现。
+| Field in `event.detail` | Value |
+| --- | --- |
+| `rating` | `"good"` or `"bad"` |
+| `reasons` | An array of selected labels, or `[]` if none were selected |
+| `details` | The comment exactly as entered, or `""` if left blank |
+
+The component does not store feedback, send network requests, or attach chat history. Your event handler decides what to save or send.
+
+## Browser support and design
+
+The component uses Web Components, the Popover API, and the native `<dialog>` element. It uses system fonts and was tested in Chrome on macOS in light mode.
+
+The three SVG icon outlines come from the ChatGPT web interface. The dialog layout was recreated from screenshots. The selection and submission behavior is implemented locally.
